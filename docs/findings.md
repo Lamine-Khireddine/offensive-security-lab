@@ -4,7 +4,7 @@
 
 A concise, technique-level write-up of each machine. The full detail, with evidence and remediation, is in [`report/Pentest_Report.pdf`](../report/Pentest_Report.pdf).
 
-> These are authorized lab targets. The notes below describe the *attack path and the lesson*, not a step-by-step guide.
+> These are authorized TryHackMe lab targets. Numbering matches the report (Target 2 was not exploited). The notes below describe the *attack path and the lesson*, not a step-by-step guide.
 
 ---
 
@@ -15,32 +15,32 @@ A concise, technique-level write-up of each machine. The full detail, with evide
 - **Also noted:** an old kernel vulnerable to Dirty COW (`CVE-2016-5195`) and OverlayFS (`CVE-2015-1328`).
 - **Lesson:** remove installation artifacts after deployment, never leave a database account passwordless, and keep software patched.
 
-## Target 2 · Linux — vulnerable Kibana
+## Target 3 · Linux — vulnerable Kibana
 
 - **Foothold:** a **Kibana 6.5.4** instance affected by an arbitrary-code-execution vulnerability (`CVE-2019-7609`).
 - **Escalation:** a binary had a dangerous **Linux capability** assigned, which allowed root-level actions without being root.
 - **Lesson:** update analytics components, and audit capabilities assigned to binaries.
 
-## Target 3 · Windows — e-commerce RCE running as SYSTEM
+## Target 4 · Windows — e-commerce RCE running as SYSTEM
 
 - **Foothold:** the same osCommerce RCE (`CVE-2018-25114`), with the public exploit adapted from Linux to the Windows target.
 - **Escalation:** essentially none needed — the web application was already running as **`NT AUTHORITY\SYSTEM`**, the highest Windows privilege.
 - **Also noted:** SMB shares readable by anonymous users.
 - **Lesson:** run web services under a low-privilege account so that a web compromise is not an instant full-system compromise.
 
-## Target 4 · Linux — file-upload bypass and SUID
+## Target 5 · Linux — file-upload bypass and SUID
 
 - **Foothold:** an upload form filtered by a **blacklist** of extensions; uploading a PHP web shell with an alternative extension (`.php5`) bypassed it and gave a reverse shell.
 - **Escalation:** a binary with the **SUID bit** set could be abused (per GTFOBins) to spawn a root shell.
 - **Lesson:** validate uploads with a whitelist, and review SUID binaries.
 
-## Target 5 · Linux — Samba and a sudo shell escape
+## Target 6 · Linux — Samba and a sudo shell escape
 
 - **Foothold:** a Samba file server (hostname **NAS**) permitted **anonymous** access to home directories.
 - **Escalation:** a user could run `smbclient` as root via **passwordless `sudo`**; because `smbclient` supports shell escapes, this granted an unrestricted root shell.
 - **Lesson:** disable anonymous Samba access, and never grant passwordless `sudo` to binaries that can escape to a shell.
 
-## Target 6 · Windows — Active Directory Domain Controller
+## Target 7 · Windows — Active Directory Domain Controller
 
 The most complete attack path, against a Domain Controller.
 
